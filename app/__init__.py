@@ -11,9 +11,9 @@ def create_app():
         Database.create_tables()
 
     # Register route blueprints using OOP route classes
-    from app.routes.userroutes import UserRoutes
-    user_routes = UserRoutes()  
-    app.register_blueprint(user_routes.registerBlueprint())
+    from app.routes.userroutes import AuthRoutes
+    auth_routes = AuthRoutes()
+    app.register_blueprint(auth_routes.register())
 
     from app.routes.adminroutes import AdminRoutes
     admin_routes=AdminRoutes()

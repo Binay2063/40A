@@ -1,26 +1,31 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
-    <title> {% block name %} this is my website{% endblock %}</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Flask CRUD App{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
-
 <body>
-    <header>
-        <nav>
-            <a href="{{url_for('user.home')}}">Home</a> |
-            <a href="{{url_for('user.login')}}">login</a> |
-            <a href="{{url_for('user.dashboard')}}">dashboard</a> |
-            {% if session.get('user_name') %}
-            {{ session.get('user_name')}}
-            {% endif %}
-        </nav>
-    </header>
 
-    <main>
-         <div class="container">
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="nav-brand">Flask CRUD</div>
+        <div class="nav-links">
+            {% if session.get('user_id') %}
+                <a href="{{ url_for('auth.dashboard') }}">Dashboard</a>
+                <a href="{{ url_for('auth.profile') }}">Profile</a>
+                <span class="nav-user">{{ session.get('user_name') }} ({{ session.get('role') }})</span>
+                <a href="{{ url_for('auth.logout') }}" class="btn btn-logout">Logout</a>
+            {% else %}
+                <a href="{{ url_for('auth.login') }}">Login</a>
+                <a href="{{ url_for('auth.register') }}">Register</a>
+            {% endif %}
+        </div>
+    </nav>
+
+    <!-- Flash Messages -->
+    <div class="container">
         {% with messages = get_flashed_messages(with_categories=true) %}
             {% if messages %}
                 {% for category, message in messages %}
@@ -28,15 +33,9 @@
                 {% endfor %}
             {% endif %}
         {% endwith %}
-        {% block content %}
 
-        {% endblock %}
-    </main>
-
-    <footer>
-        <p>© 2026 My Flask Website</p>
-    </footer>
+        {% block content %}{% endblock %}
+    </div>
 
 </body>
-
 </html>
